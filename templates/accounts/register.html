@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Register | CareerConnect{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h1>Create an account</h1><p class="muted">Choose Job Seeker to apply or Recruiter to post jobs.</p>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">Create account</button></form>
+  <p>Already registered? <a href="{% url 'login' %}">Login</a></p>
+</div>
+{% endblock %}

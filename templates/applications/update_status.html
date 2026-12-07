@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block content %}<div class="form-card"><h1>Update application</h1><p>{{ application.applicant.username }} · {{ application.job.title }}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">Update status</button></form></div>{% endblock %}

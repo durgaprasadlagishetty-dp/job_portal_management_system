@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}<h1>Applicants for {{ job.title }}</h1><div class="stack">
+{% for app in applications %}
+<div class="list-card applicant"><div><h3>{{ app.applicant.get_full_name|default:app.applicant.username }}</h3><p class="muted">{{ app.applicant.email }} · Applied {{ app.applied_at|date:"d M Y" }}</p><p>{{ app.cover_message|default:"No cover message provided." }}</p></div><div><span class="status">{{ app.status }}</span><p><a class="text-link" href="{% url 'update_status' app.pk %}">Update status →</a></p></div></div>
+{% empty %}<div class="empty-state">No applications received yet.</div>{% endfor %}
+</div>{% endblock %}

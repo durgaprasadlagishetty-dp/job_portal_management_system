@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Job Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{% url 'home' %}">CareerConnect</a>
+  <nav>
+    <a href="{% url 'home' %}">Find Jobs</a>
+    {% if user.is_authenticated %}
+      {% if user.role == "RECRUITER" %}
+        <a href="{% url 'job_create' %}">Post a Job</a>
+        <a href="{% url 'my_jobs' %}">My Jobs</a>
+      {% else %}
+        <a href="{% url 'my_applications' %}">My Applications</a>
+      {% endif %}
+      <span class="welcome">Hi, {{ user.username }}</span>
+      <form class="inline-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-button" type="submit">Logout</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a class="nav-cta" href="{% url 'register' %}">Register</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="container">
+  {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>CareerConnect · A Django Job Portal Project</footer>
+</body>
+</html>

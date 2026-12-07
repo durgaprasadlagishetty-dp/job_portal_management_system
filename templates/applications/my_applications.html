@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}<h1>My applications</h1><div class="stack">
+{% for app in applications %}
+<div class="list-card"><div><h3><a href="{% url 'job_detail' app.job.pk %}">{{ app.job.title }}</a></h3><p class="muted">{{ app.job.company }} · Applied {{ app.applied_at|date:"d M Y" }}</p></div><span class="status">{{ app.status }}</span></div>
+{% empty %}<div class="empty-state">You have not applied for any jobs yet.</div>{% endfor %}
+</div>{% endblock %}
